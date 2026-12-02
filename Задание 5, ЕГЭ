@@ -1,0 +1,54 @@
+import heapq
+import sys
+
+
+def solve():
+  data = sys.stdin.read().split()
+  if not data:
+    return
+
+  n = int(data[0])
+  m = int(data[1])
+  k = int(data[2])
+  c = int(data[3])
+
+  cities = [int(x) for x in data[4 : 4 + k]]
+
+  adj = [[] for _ in range(n + 1)]
+  idx = 4 + k
+  for _ in range(m):
+    u = int(data[idx])
+    v = int(data[idx + 1])
+    t = int(data[idx + 2])
+    idx += 3
+    adj[u].append((v, t))
+    adj[v].append((u, t))
+
+  # Алгоритм Дейкстры
+  inf = float("inf")
+  dist = [inf] * (n + 1)
+  dist[c] = 0
+  pq = [(0, c)]
+
+  while pq:
+    d, u = heapq.heappop(pq)
+    if d > dist[u]:
+      continue
+    for v, weight in adj[u]:
+      if dist[u] + weight < dist[v]:
+        dist[v] = dist[u] + weight
+        heapq.heappush(pq, (dist[v], v))
+
+  # Собираем пары (время, номер_города) для сортировки
+  ans = []
+  for city in cities:
+    ans.append((dist[city], city))
+
+  ans.sort()
+
+  for time_arr, city in ans:
+    print(city, time_arr)
+
+
+if name == "main":
+  solve()
