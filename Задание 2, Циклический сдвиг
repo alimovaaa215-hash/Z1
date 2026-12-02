@@ -1,0 +1,40 @@
+def prefix_function(s):
+  n = len(s)
+  pi = [0] * n
+  for i in range(1, n):
+    j = pi[i - 1]
+    while j > 0 and s[i] != s[j]:
+      j = pi[j - 1]
+    if s[i] == s[j]:
+      j += 1
+    pi[i] = j
+  return pi
+
+
+def solve():
+  s = input().strip()
+  t = input().strip()
+
+  if len(s) != len(t):
+    print(-1)
+    return
+
+  n = len(s)
+  # Ищем S как подстроку в T + T
+  combined = s + "#" + t + t
+  pi = prefix_function(combined)
+
+  for i in range(n + 1, len(combined)):
+    if pi[i] == n:
+      # Вычисляем индекс начала вхождения S в (T + T)
+      shift = (i - (n + 1)) - n + 1
+      # Нам нужен сдвиг строго меньше длины строки
+      if shift < n:
+        print(shift)
+        return
+
+  print(-1)
+
+
+if name == "main":
+  solve()
