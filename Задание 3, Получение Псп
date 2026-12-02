@@ -1,0 +1,23 @@
+def solve():
+  s = input().strip()
+
+  balance = 0
+  to_remove = 0
+
+  for char in s:
+    if char == "(":
+      balance += 1
+    elif char == ")":
+      if balance > 0:
+        balance -= 1
+      else:
+        # Лишняя закрывающая скобка
+        to_remove += 1
+
+  # Добавляем все незакрытые открывающие скобки
+  to_remove += balance
+  print(to_remove)
+
+
+if name == "main":
+  solve()
