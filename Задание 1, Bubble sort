@@ -1,0 +1,17 @@
+def bubble_sort(arr):
+  a = arr.copy()
+  n = len(a)
+  for i in range(n - 1):
+    swapped = False
+    for j in range(n - 1 - i):
+      if a[j] > a[j + 1]:
+        a[j], a[j + 1] = a[j + 1], a[j]
+        swapped = True
+    if not swapped:
+      break
+  return a
+
+
+if name == "main":
+  data = [64, 34, 25, 12, 22, 11, 90]
+  print("Bubble sort:", bubble_sort(data))
