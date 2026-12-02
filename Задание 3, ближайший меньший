@@ -1,0 +1,19 @@
+def solve():
+  n = int(input().strip())
+  a = list(map(int, input().split()))
+
+  ans = [-1] * n
+  stack = []  # Храним индексы элементов в порядке неубывания их значений
+
+  for i in range(n):
+    # Пока текущий элемент строго меньше элемента по индексу на вершине стека
+    while stack and a[stack[-1]] > a[i]:
+      idx = stack.pop()
+      ans[idx] = i
+    stack.append(i)
+
+  print(*ans)
+
+
+if name == "main":
+  solve()
