@@ -1,0 +1,49 @@
+import sys
+
+# Увеличиваем лимит рекурсии на случай вырожденного дерева
+sys.setrecursionlimit(100000)
+
+
+class Node:
+
+  def init(self, val):
+    self.val = val
+    self.left = None
+    self.right = None
+
+
+def insert(root, val):
+  if root is None:
+    return Node(val)
+  if val < root.val:
+    root.left = insert(root.left, val)
+  elif val > root.val:
+    root.right = insert(root.right, val)
+  return root
+
+
+def print_one_child_nodes(root):
+  if root is None:
+    return
+  # Симметричный обход гарантирует вывод в порядке возрастания
+  print_one_child_nodes(root.left)
+
+  if (root.left is None) != (root.right is None):
+    print(root.val)
+
+  print_one_child_nodes(root.right)
+
+
+def solve():
+  nums = list(map(int, sys.stdin.read().split()))
+  root = None
+  for x in nums:
+    if x == 0:
+      break
+    root = insert(root, x)
+
+  print_one_child_nodes(root)
+
+
+if name == "main":
+  solve()
